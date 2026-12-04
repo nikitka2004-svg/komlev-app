@@ -151,7 +151,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 .demo b{color:#ccc}
 @media(max-width:599px){.demo{display:none}}
 </style></head><body>
-<div class="demo"><b>Мини-апп v1.22</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «сменить фото» и «✎ изменить цель» — своя мечта.</div>
+<div class="demo"><b>Мини-апп v1.23</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «сменить фото» и «✎ изменить цель» — своя мечта.</div>
 <div class="ph"><div class="bgl"></div><div class="tg"><div class="x">✕</div><div class="ttl"><i>KS</i>Komlev School</div><div class="dots" onclick="callDay()">•••</div></div><div class="scr on" id="s-home">
 <div class="top2"><div style="display:flex;gap:12px;align-items:center"><div class="me-av" id="meAv">П</div><div class="H">Привет,<br><b id="meName">продюсер</b></div></div><span class="pill cy" id="meTariff">🔥 6 дней</span></div>
 <div class="wr" id="wr">
@@ -271,7 +271,7 @@ if(!CFG.api)return;
 try{const r=await fetch(CFG.api+'/me',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:Telegram.WebApp.initData})});
  if(r.status==403){document.getElementById('gate').classList.add('on');return}
  const me=await r.json();if(me.tariff)document.getElementById('meTariff').textContent=me.tariff;
- if(me.links)Object.assign(CFG.links,me.links);if(me.lessons)CFG.lessons=me.lessons;if(me.workshop&&me.workshop.length)CFG.workshop=me.workshop;if(me.rates)RATES=me.rates;if(me.hw)HWS=me.hw;renderWS();if(me.people)renderPeople(me.people)}catch(e){}}
+ if(me.links)Object.assign(CFG.links,me.links);if(me.lessons)CFG.lessons=me.lessons;if(me.workshop&&me.workshop.length)CFG.workshop=me.workshop;if(me.rates)RATES=me.rates;if(me.hw)HWS=me.hw;renderWS();if(me.people)renderPeople(me.people);if(me.tariff)renderCall(me)}catch(e){}}
 function renderPeople(P){const L=P.list||[],esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  document.getElementById('plCnt').textContent=L.length;const i=L.findIndex(x=>x.me);document.getElementById('plPlace').textContent=i<0?'—':i+1;
  if(!L.length)return;document.getElementById('ppl').innerHTML=L.map((x,k)=>'<div class="pp'+(x.me?' me':'')+'"><div class="pos">'+(k+1)+'</div><div class="av" style="background:'+(x.me?'var(--cy)':'#2a2a2a')+';color:'+(x.me?'#001418':'#ccc')+'">'+esc((x.n||'П')[0])+(x.a&&CFG.api?'<img src="'+CFG.api+esc(x.a)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div><div><b>'+esc(x.n)+'</b><p>'+(x.d?'уроков пройдено: '+x.d+(P.total?' из '+P.total:''):'только начал')+'</p></div><div class="pc">'+x.pc+'%</div></div>').join('')}
@@ -334,7 +334,24 @@ z.innerHTML=callday?'<svg class="i" viewBox="0 0 24 24" style=""><rect x="3" y="
 document.getElementById('callT').textContent=callday?'Созвон сегодня':'Ближайший созвон';
 document.getElementById('callS').textContent=callday?'Разбор с куратором · через 3 часа':'Разбор с куратором · через 2 дня';
 go('home');wr.scrollTo({left:callday?wr.scrollWidth:0,behavior:'smooth'});toast(callday?'Демо: день созвона':'Демо: обычный день')}
-function callTap(){callday?openL('zoom'):toast('📅 Напомню в боте за час')}
+let CALL=null;
+function renderCall(me){const card=document.getElementById('call');if(!card)return;
+ if(me.access&&!me.access.zoom){card.style.display='none';return}
+ CALL=me.call||null;const z=document.getElementById('zb'),big=card.querySelector('.big'),T=document.getElementById('callT'),S=document.getElementById('callS');
+ if(!CALL){big.innerHTML='скоро';S.textContent='Куратор назначит созвон — придёт анонс в бот';z.textContent='';z.style.display='none';return}
+ z.style.display='';const d=new Date(CALL.t),now=Date.now(),dt=CALL.t-now,DW=['вс','пн','вт','ср','чт','пт','сб'],p=n=>String(n).padStart(2,'0');
+ const hm=p(d.getHours())+':'+p(d.getMinutes()),today=d.toDateString()==new Date().toDateString();
+ const m=new Date(CALL.t+3*3600e3),msk=p(m.getUTCHours())+':'+p(m.getUTCMinutes()),local=new Date().getTimezoneOffset()!=-180;
+ big.innerHTML=(today?'сегодня':DW[d.getDay()])+' <em>'+hm+'</em>';
+ const left=dt<=0?'идёт сейчас':dt<3600e3?'через '+Math.max(1,Math.round(dt/60e3))+' мин':dt<86400e3?'через '+Math.round(dt/3600e3)+' ч':'через '+Math.round(dt/86400e3)+' дн.';
+ S.textContent=(today?'':p(d.getDate())+'.'+p(d.getMonth()+1)+' · ')+CALL.title+' · '+left+(local?' · '+msk+' МСК':'')+(CALL.my=='y'?' · ты идёшь ✓':'');
+ callday=today;card.classList.toggle('cy',today);z.classList.toggle('on',today);
+ z.innerHTML=today?'<svg class="i" viewBox="0 0 24 24" style=""><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg> Войти в Zoom':'в календарь';T.textContent=today?'Созвон сегодня':'Ближайший созвон';
+ if(today)wr.scrollTo({left:wr.scrollWidth,behavior:'smooth'})}
+function callTap(){if(!CALL){callday?openL('zoom'):toast('📅 Анонс созвона придёт в бот');return}
+ if(callday){openL2(CALL.zoom);return}
+ let ios=false;try{ios=Telegram.WebApp.platform=='ios'||Telegram.WebApp.platform=='macos'}catch(e){}
+ openL2(ios?CALL.ics:CALL.gcal);toast(ios?'📅 Добавь событие в Календарь':'📅 Открыл Google Календарь — нажми «Сохранить»')}
 document.getElementById('chips').querySelectorAll('span').forEach(s=>s.onclick=()=>{document.querySelectorAll('#chips span').forEach(x=>x.classList.toggle('on',x==s));
 document.querySelectorAll('#s-mat .mt').forEach(m=>m.classList.toggle('hide',s.dataset.f!='all'&&m.dataset.c!=s.dataset.f))});
 const g=new URLSearchParams(location.search).get('grain');if(g)document.querySelector('.ph').style.setProperty('--grain',g);
