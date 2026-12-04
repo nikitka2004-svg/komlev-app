@@ -95,7 +95,10 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .gleft{display:flex;justify-content:space-between;margin-top:7px;font-size:11px;color:rgba(255,255,255,.7)}.gleft b{color:var(--cy);font-weight:600}
 .goal .ov{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:flex-start}
 .goal .bt{position:absolute;left:16px;right:16px;bottom:16px}
-.goal .bt .H{font-size:34px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.goal .bt .H{font-size:34px;text-shadow:0 2px 12px rgba(0,0,0,.6);cursor:pointer}
+.goal .pill{cursor:pointer}.ged{display:inline-block;font:12px var(--b);color:rgba(255,255,255,.7);margin-left:6px;vertical-align:middle;text-shadow:none}
+.fi{width:100%;height:48px;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:14px;color:#fff;padding:0 14px;font:15px var(--b);margin-bottom:10px;outline:none}.fi:focus{border-color:var(--cy)}
+.fl{font-size:11px;color:var(--mu);margin:0 0 6px 2px;display:block}
 .stg{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #1c1c1c}
 .stg .dt{width:26px;height:26px;border-radius:50%;border:2px solid #333;display:grid;place-items:center;font-size:12px;color:#001418;flex:none}
 .stg.ok .dt{background:var(--cy);border-color:var(--cy)}.stg.cur .dt{border-color:var(--cy);box-shadow:0 0 12px rgba(0,224,255,.6)}
@@ -133,7 +136,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 .demo b{color:#ccc}
 @media(max-width:599px){.demo{display:none}}
 </style></head><body>
-<div class="demo"><b>Мини-апп v1.8</b><br>Тыкай меню снизу, листай плашки вбок.<br>••• сверху — переключить «день созвона».<br>«Цель» → «Пополнить копилку» — цифры и этапы живые.</div>
+<div class="demo"><b>Мини-апп v1.9</b><br>Тыкай меню снизу, листай плашки вбок.<br>••• сверху — переключить «день созвона».<br>«Цель» → «сменить фото» и «✎ изменить цель» — своя мечта.</div>
 <div class="ph"><div class="bgl"></div><div class="tg"><div class="x">✕</div><div class="ttl"><i>KS</i>Komlev School</div><div class="dots" onclick="callDay()">•••</div></div><div class="scr on" id="s-home">
 <div class="top2"><div style="display:flex;gap:12px;align-items:center"><div class="me-av" id="meAv">П</div><div class="H">Привет,<br><b id="meName">продюсер</b></div></div><span class="pill cy" id="meTariff">🔥 6 дней</span></div>
 <div class="wr" id="wr">
@@ -160,15 +163,15 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 </div><div class="scr" id="s-goal">
 <div class="H pg">Моя<br><b>цель</b></div>
 <div class="card cy goal" style="--p:12%"><div class="im"></div><div class="sh"></div>
-<div class="ov"><span class="pill cy" id="gp">◆ 0,9%</span><span class="pill" onclick="toast('Можно загрузить своё фото мечты')">сменить фото</span></div>
-<div class="bt"><div class="H">BMW M4<br><b>Competition</b></div><div class="sub" style="margin-top:8px;color:#fff"><span class="sum">85 000</span>&nbsp;из 10 000 000 ₽</div><div class="gbar"><i></i></div><div class="gleft"><span>до цели осталось</span><b id="gl">9 915 000 ₽</b></div></div></div>
+<div class="ov"><span class="pill cy" id="gp">◆ 0,9%</span><span class="pill" onclick="document.getElementById('gFile').click()">📷 сменить фото</span><input type="file" id="gFile" accept="image/*" style="display:none" onchange="setPhoto(this)"></div>
+<div class="bt"><div class="H" id="gName" onclick="sheet('goal')">BMW M4<br><b>Competition</b></div><div class="sub" style="margin-top:8px;color:#fff"><span class="sum">85 000</span>&nbsp;из <span id="gT">10 000 000</span> ₽ <span class="ged" onclick="sheet('goal')">✎ изменить цель</span></div><div class="gbar"><i></i></div><div class="gleft"><span>до цели осталось</span><b id="gl">9 915 000 ₽</b></div></div></div>
 <button class="btn" style="width:100%;height:52px;font-size:15px;margin-bottom:6px" onclick="sheet('add')">＋ Пополнить копилку</button>
 <div class="stat" style="margin-top:10px"><div class="card"><small>Клиентов</small><div class="big" id="cl">1</div></div><div class="card"><small>Средний чек</small><div class="big" style="font-size:24px" id="avg">85 000</div></div></div>
 <div class="lh" style="margin-top:6px"><div class="H">Этапы</div></div>
 <div id="stg"></div>
 <div class="lh"><div class="H">История</div></div>
 <div id="hist"><div class="hist"><div>Клиент на продюсирование<span>эксперт по нутрициологии · 28.11</span></div><b>+85 000</b></div></div>
-<p style="font-size:11px;color:var(--mu);margin-top:12px">Фото проявляется в цвете снизу вверх. Для наглядности в прототипе — минимум 12%.</p>
+<p style="font-size:11px;color:var(--mu);margin-top:12px">Поставь своё фото мечты и название — нажми «сменить фото» или на название цели. Всё сохраняется у тебя.</p>
 </div><div class="scr" id="s-mat">
 <div class="H pg">Мате<b>риалы</b></div>
 <div class="chips" id="chips"><span class="on" data-f="all">Все</span><span data-f="les">Уроки</span><span data-f="tpl">Шаблоны</span><span data-f="rec">Созвоны</span><span data-f="bon">Бонусы</span></div>
@@ -177,7 +180,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 <div class="card mt" data-c="les" onclick="openL('Записи уроков')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg></div><div><b>Записи уроков</b><p>24 урока · по модулям</p></div></div><div class="card mt" data-c="les" onclick="openL('Конспекты')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><b>Конспекты</b><p>PDF к каждому уроку</p></div></div><div class="card mt" data-c="tpl" onclick="openL('Шаблоны')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg></div><div><b>Шаблоны</b><p>договор, оффер, ТЗ</p></div></div><div class="card mt" data-c="tpl" onclick="openL('Скрипты')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></div><div><b>Скрипты</b><p>переписка, созвон, продажа</p></div></div><div class="card mt" data-c="rec" onclick="openL('Записи созвонов')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="3" y="7" width="13" height="10" rx="2"/><path d="M16 11l5-3v8l-5-3"/></svg></div><div><b>Записи созвонов</b><p>разборы по четвергам</p></div></div><div class="card mt" data-c="bon" onclick="openL('Практикум ИИ')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></div><div><b>Практикум ИИ</b><p>бонус · 6 видео</p></div></div><div class="card mt" data-c="bon" onclick="openL('Чек-листы')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zM12 8s2-5 4.5-3.5S15 8 12 8z"/></svg></div><div><b>Чек-листы</b><p>запуск за 30 дней</p></div></div><div class="card mt" data-c="tpl" onclick="openL('Таблица воронки')"><div class="ico"><svg class="i" viewBox="0 0 24 24" style="width:19px;height:19px"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg></div><div><b>Таблица воронки</b><p>считает запуск сама</p></div></div></div>
 </div><div class="fade"></div><div class="seg"><span class="on" data-t="home">Главная</span><span data-t="people">Люди</span><span data-t="goal">Цель</span><span data-t="mat">Материалы</span></div><div class="fab"><svg class="i" viewBox="0 0 24 24" style=""><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 13h.01M15 13h.01"/></svg></div><div class="gate" id="gate"><div style="font-size:46px">🔒</div><div class="H">Только для<br><b>учеников</b></div><p>Этот кабинет открывается после оплаты обучения.<br>Если ты уже оплатил — напиши куратору, тебя добавят за пару минут.</p><button class="btn" onclick="openL('sales')">Хочу на обучение</button></div><div class="sh" id="sh" onclick="if(event.target===this)close_()"><div class="pn"><div class="gr"></div><div id="shc"></div></div></div><div class="toast" id="toast"></div></div>
 <script>
-const ST=[[10000, "Первые деньги", "первый клиент"], [100000, "100 000 ₽", "окупил обучение"], [300000, "300 000 ₽", "уровень дохода из найма ×3"], [1000000, "1 000 000 ₽", "как Никита в 20 лет"], [5000000, "Половина мечты", "5 000 000 ₽"], [10000000, "BMW M4", "мечта"]];
+const ST0=[[10000, "Первые деньги", "первый клиент"], [100000, "100 000 ₽", "окупил обучение"], [300000, "300 000 ₽", "уровень дохода из найма ×3"], [1000000, "1 000 000 ₽", "как Никита в 20 лет"], [5000000, "Половина мечты", "5 000 000 ₽"], [10000000, "BMW M4", "мечта"]];let ST=ST0;
 /* ===== НАСТРОЙКИ — сюда вставляются ссылки Никиты ===== */
 const CFG={api:'',/* адрес бэкенда (Cloudflare Worker) — пусто = демо */
 links:{chat:'',curator:'https://t.me/gleebati12',zoom:'https://us05web.zoom.us/j/86999353522?pwd=4Aa62DF925BSbw3IqAEwuD4bOK0sxa.1',sales:'https://t.me/komlevv_bot'},
@@ -201,6 +204,22 @@ try{const r=await fetch(CFG.api+'/me',{method:'POST',headers:{'Content-Type':'ap
  if(me.links)Object.assign(CFG.links,me.links);if(me.lessons)CFG.lessons=me.lessons}catch(e){}}
 boot();
 let sum=85000,clients=1,callday=false,pick=50000;
+const LS=k=>{try{return localStorage.getItem('ks_'+k)}catch(e){return null}},SS=(k,v)=>{try{localStorage.setItem('ks_'+k,v)}catch(e){}};
+let GN=LS('gname')||'BMW M4 Competition',GT=+(LS('gsum')||10000000);
+try{Telegram.WebApp.CloudStorage.getItems(['gname','gsum'],(e,v)=>{if(!e&&v&&v.gname&&!LS('gname')){GN=v.gname;GT=+v.gsum||GT;SS('gname',GN);SS('gsum',GT);applyGoal()}})}catch(e){}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function buildST(){const b=ST0.filter(x=>x[0]<GT);const r=b.slice();const half=Math.round(GT/2);if(half>(b.length?b[b.length-1][0]:0)&&GT>=200000)r.push([half,'Половина мечты',fmt(half)+' ₽']);r.push([GT,GN,'мечта']);ST=r}
+function applyGoal(){const w=GN.trim().split(/\s+/);const el=document.getElementById('gName');
+el.innerHTML=w.length>1?esc(w.slice(0,-1).join(' '))+'<br><b>'+esc(w[w.length-1])+'</b>':'<b>'+esc(GN)+'</b>';
+el.style.fontSize=GN.length>22?'26px':'';document.getElementById('gT').textContent=fmt(GT);buildST();render()}
+function setPhoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();
+rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);
+c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.82);document.querySelector('.goal .im').style.backgroundImage='url('+d+')';SS('gphoto',d);toast('✓ Фото мечты сохранено');
+try{Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}};im.onerror=()=>toast('Не получилось открыть фото');im.src=rd.result};rd.readAsDataURL(f);inp.value=''}
+function saveGoal(){const n=(document.getElementById('gN').value||'').trim().slice(0,40),t=+(document.getElementById('gS').value||'').replace(/\D/g,'');
+if(!n){toast('Напиши, какая у тебя цель');return}if(!t||t<10000){toast('Сумма — от 10 000 ₽');return}
+GN=n;GT=t;SS('gname',GN);SS('gsum',GT);try{Telegram.WebApp.CloudStorage.setItem('gname',GN);Telegram.WebApp.CloudStorage.setItem('gsum',String(GT))}catch(e){}
+close_();applyGoal();toast('✓ Цель обновлена')}
 const fmt=n=>n.toLocaleString('ru-RU').replace(/,/g,' ');
 function go(t){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id=='s-'+t));
 document.querySelectorAll('.seg span').forEach(s=>s.classList.toggle('on',s.dataset.t==t));
@@ -213,20 +232,22 @@ function sheet(k){const c=document.getElementById('shc');
 if(k=='add'){c.innerHTML='<h3>Пополнить копилку</h3><p>Сколько заработал на продюсировании?</p><div class="amt">'+[30000,50000,100000,250000].map(a=>'<span data-a="'+a+'" class="'+(a==pick?'on':'')+'">'+(a/1000)+'к</span>').join('')+'</div><div class="chips" style="margin:0 0 16px;padding:0;flex-wrap:wrap"><span class="on">Клиент</span><span>% с запуска</span><span>Предоплата</span></div><button class="btn" style="width:100%;height:50px" onclick="add()">Добавить</button>';
  c.querySelectorAll('.amt span').forEach(s=>s.onclick=()=>{pick=+s.dataset.a;c.querySelectorAll('.amt span').forEach(x=>x.classList.toggle('on',x==s))});
  c.querySelectorAll('.chips span').forEach(s=>s.onclick=()=>c.querySelectorAll('.chips span').forEach(x=>x.classList.toggle('on',x==s)))}
+if(k=='goal')c.innerHTML='<h3>Моя цель</h3><p>Назови мечту и сколько она стоит — копилка и этапы пересчитаются.</p><span class="fl">Название</span><input class="fi" id="gN" maxlength="40" placeholder="Например: Квартира в Москве"><span class="fl">Сколько стоит, ₽</span><input class="fi" id="gS" inputmode="numeric" placeholder="10 000 000"><button class="btn gh" style="width:100%;margin-bottom:8px" onclick="close_();document.getElementById(\'gFile\').click()">📷 Сменить фото</button><button class="btn" style="width:100%;height:50px" onclick="saveGoal()">Сохранить</button>';
+if(k=='goal'){document.getElementById('gN').value=GN;document.getElementById('gS').value=fmt(GT)}
 if(k=='path')c.innerHTML='<h3>Весь путь</h3><p>Модуль 1 ✓ · Модуль 2 — сейчас · Модуль 3 через 3 дня · Модуль 4 после модуля 3.<br>Пройдено 4 из 24 уроков — 18%.</p><button class="btn gh" style="width:100%" onclick="close_()">Понятно</button>';
 if(k=='hw')c.innerHTML='<h3>Сдать ДЗ</h3><p>Урок 5 «Где искать эксперта»: найди 10 экспертов и напиши троим. Вставь ссылку или текст — куратор проверит за 24 часа, ответ придёт в бот.</p><textarea id="hwT" style="width:100%;height:90px;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:14px;color:#fff;padding:12px;font:14px var(--b);margin-bottom:12px" placeholder="Ссылка на док / текст ответа"></textarea><button class="btn" style="width:100%" onclick="sendHW()">Прикрепить и отправить</button>';
 if(k=='ai')c.innerHTML='<h3>Спросить ИИ</h3><p>«Напиши первое сообщение эксперту-нутрициологу»<br>«Разбери мой оффер»<br>«Посчитай мой запуск»</p><button class="btn" style="width:100%" onclick="close_();toast(\'ИИ-продюсер думает…\')">Задать вопрос</button>';
 document.getElementById('sh').classList.add('on')}
 document.querySelector('.fab').onclick=()=>sheet('ai');
 function render(){document.querySelectorAll('.sum').forEach(e=>e.textContent=fmt(sum));
-const pct=sum/10000000*100;document.getElementById('gp').textContent='◆ '+pct.toFixed(pct<10?1:0).replace('.',',')+'%';
-document.querySelector('.goal').style.setProperty('--p',Math.min(100,pct)+'%');document.getElementById('gl').textContent=fmt(Math.max(0,10000000-sum))+' ₽';
+const pct=sum/GT*100;document.getElementById('gp').textContent='◆ '+pct.toFixed(pct<10?1:0).replace('.',',')+'%';
+document.querySelector('.goal').style.setProperty('--p',Math.min(100,pct)+'%');document.getElementById('gl').textContent=fmt(Math.max(0,GT-sum))+' ₽';
 document.getElementById('cl').textContent=clients;document.getElementById('avg').textContent=fmt(Math.round(sum/clients));
 let h='',next=null;ST.forEach(([v,n,s])=>{const ok=sum>=v;if(!ok&&!next)next=v;const cur=next==v;
 h+='<div class="stg '+(ok?'ok':cur?'cur':'')+'"><div class="dt">'+(ok?'✓':'')+'</div><div><b>'+n+'</b><p>'+s+'</p></div><div class="r">'+(ok?'взят':cur?Math.floor(sum/v*100)+'%':'')+'</div></div>'});
 document.getElementById('stg').innerHTML=h;
-const prev=[0,...ST.map(x=>x[0])];const nv=next||10000000;document.querySelector('.stp').style.width=Math.min(100,sum/nv*100)+'%';
-document.querySelector('#s-home .m1 .sub').firstChild.textContent='Цель: BMW M4 · этап '+(nv>=1e6?nv/1e6+' млн':nv/1000+'к')+' '}
+const prev=[0,...ST.map(x=>x[0])];const nv=next||GT;document.querySelector('.stp').style.width=Math.min(100,sum/nv*100)+'%';
+document.querySelector('#s-home .m1 .sub').firstChild.textContent='Цель: '+GN+' · этап '+(nv>=1e6?+(nv/1e6).toFixed(1)+' млн':Math.round(nv/1000)+'к')+' '}
 function add(){const before=ST.filter(s=>sum>=s[0]).length;sum+=pick;clients++;
 document.getElementById('hist').insertAdjacentHTML('afterbegin','<div class="hist"><div>Новое пополнение<span>сегодня</span></div><b>+'+fmt(pick)+'</b></div>');
 close_();render();const after=ST.filter(s=>sum>=s[0]).length;toast(after>before?'🎉 Новый этап: '+ST[after-1][1]:'+'+fmt(pick)+' ₽ в копилку');
@@ -241,6 +262,8 @@ function callTap(){callday?openL('zoom'):toast('📅 Напомню в боте 
 document.getElementById('chips').querySelectorAll('span').forEach(s=>s.onclick=()=>{document.querySelectorAll('#chips span').forEach(x=>x.classList.toggle('on',x==s));
 document.querySelectorAll('#s-mat .mt').forEach(m=>m.classList.toggle('hide',s.dataset.f!='all'&&m.dataset.c!=s.dataset.f))});
 const g=new URLSearchParams(location.search).get('grain');if(g)document.querySelector('.ph').style.setProperty('--grain',g);
+{const ph=LS('gphoto');if(ph)document.querySelector('.goal .im').style.backgroundImage='url('+ph+')'}
+buildST();applyGoal();
 const t0=new URLSearchParams(location.search).get('tab');if(t0)go(t0);
 render();
 try{const W=Telegram.WebApp;if(W.initData){document.body.classList.add('intg');W.ready();W.expand();
