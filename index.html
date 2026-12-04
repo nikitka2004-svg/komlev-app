@@ -134,7 +134,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .sh.on{opacity:1;pointer-events:auto}
 .sh .pn{position:absolute;left:0;right:0;bottom:0;background:#151515;border-radius:28px 28px 0 0;padding:12px 18px 34px;transform:translateY(100%);transition:.3s;border-top:1px solid #2a2a2a}
 .sh.on .pn{transform:none}
-.sh .gr{width:40px;height:5px;border-radius:5px;background:#333;margin:0 auto 12px}.sh .pn{max-height:92%;overflow-y:auto;scrollbar-width:none}.shb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border-radius:20px;background:#222;border:1px solid #333;color:#fff;font:600 13px var(--b);cursor:pointer;margin-bottom:14px}.shb:active{background:#2c2c2c}
+.sh .gr{width:40px;height:5px;border-radius:5px;background:#333;margin:0 auto 12px}.sh .pn{max-height:92%;overflow-y:auto;scrollbar-width:none}.shb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border-radius:20px;background:#222;border:1px solid #333;color:#fff;font:600 13px var(--b);cursor:pointer;margin-bottom:14px}.shb:active{background:#2c2c2c}.wsrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.wsrow .shb{margin-bottom:0;flex:none}.pn:has(.wsrow)>.shb{display:none}
 .sh h3{font:26px var(--h);text-transform:uppercase;margin-bottom:8px}.sh p{font-size:14px;color:var(--t2);line-height:1.45;margin-bottom:14px}
 .amt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 .amt span{padding:11px 0;text-align:center;border-radius:12px;background:#1f1f1f;border:1px solid #2c2c2c;font:600 13px var(--b);cursor:pointer}
@@ -151,7 +151,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 .demo b{color:#ccc}
 @media(max-width:599px){.demo{display:none}}
 </style></head><body>
-<div class="demo"><b>Мини-апп v1.20</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «сменить фото» и «✎ изменить цель» — своя мечта.</div>
+<div class="demo"><b>Мини-апп v1.21</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «сменить фото» и «✎ изменить цель» — своя мечта.</div>
 <div class="ph"><div class="bgl"></div><div class="tg"><div class="x">✕</div><div class="ttl"><i>KS</i>Komlev School</div><div class="dots" onclick="callDay()">•••</div></div><div class="scr on" id="s-home">
 <div class="top2"><div style="display:flex;gap:12px;align-items:center"><div class="me-av" id="meAv">П</div><div class="H">Привет,<br><b id="meName">продюсер</b></div></div><span class="pill cy" id="meTariff">🔥 6 дней</span></div>
 <div class="wr" id="wr">
@@ -217,7 +217,7 @@ function watch(id){const l=LL(id);if(l&&l.video)openL2(l.video);else toast('▶ 
 /* v1.13 (H-124): под каждым уроком — оценка 1–10 */
 let RATES={},HWS={},RS=0;
 function openLesson(id){const l=LL(id)||{};const W=String(id)[0]=='w';const c=document.getElementById('shc');RS=RATES[id]||0;
-c.innerHTML=(W?'<span class="pill gd">🎁 Воркшоп · урок '+l.n+'</span><h3 style="margin-top:10px">'+esc(l.title||'')+'</h3>'+(l.dur?'<p>'+l.dur+' · смотри прямо здесь</p>':''):'<h3>Урок '+id+(l.title?' · '+esc(l.title):'')+'</h3>')+(HWS[id]?'<p>⭐ Куратор оценил твоё ДЗ: <b>'+HWS[id]+'/10</b></p>':'')+
+c.innerHTML=(W?'<div class="wsrow"><span class="pill gd">🎁 Воркшоп · урок '+l.n+'</span><span class="shb" onclick="close_()">← Назад</span></div><h3 style="margin-top:10px">'+esc(l.title||'')+'</h3>'+(l.dur?'<p>'+l.dur+' · смотри прямо здесь</p>':''):'<h3>Урок '+id+(l.title?' · '+esc(l.title):'')+'</h3>')+(HWS[id]?'<p>⭐ Куратор оценил твоё ДЗ: <b>'+HWS[id]+'/10</b></p>':'')+
 (ytId(l.video)?'<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/'+ytId(l.video)+'?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><a class="ytl" onclick="watch(\''+id+'\')">не грузится? открыть в YouTube ↗</a>':'<button class="btn" style="width:100%;margin-bottom:18px" onclick="watch(\''+id+'\')">▶ Смотреть урок</button>')+
 '<p style="margin-bottom:10px">'+(RS?'Твоя оценка: <b>'+RS+'/10</b> — можно поменять':'Как тебе урок? Оцени от 1 до 10')+'</p>'+
 '<div class="rt">'+[1,2,3,4,5,6,7,8,9,10].map(n=>'<span data-n="'+n+'" class="'+(n==RS?'on':'')+'">'+n+'</span>').join('')+'</div>'+
