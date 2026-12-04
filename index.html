@@ -77,6 +77,7 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .H.pg{font-size:44px;margin-bottom:14px}
 .cur2{display:flex;align-items:center;gap:12px;padding:14px;margin-bottom:12px}
 .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 15px var(--b);color:#001418;background:var(--cy) center/cover}
+.hwa{display:flex;align-items:center;justify-content:center;gap:6px;height:44px;border:1.5px dashed #3a3a3a;border-radius:14px;color:#cfcfcf;font:600 14px var(--b);margin-bottom:10px;cursor:pointer}.hwa:active{background:#1c1c1c}#hwL{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}#hwL:empty{display:none}.hwc{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:6px 10px;border-radius:10px;background:#1f1f1f;border:1px solid #2c2c2c;font:12px var(--b);color:#ddd;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.hwc i{font-style:normal;color:#888;cursor:pointer;padding-left:4px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 14px;border-radius:14px;background:var(--cy);color:#001418;font:700 13px var(--b);border:0;cursor:pointer}
 .btn.gh{background:#222;color:var(--t);border:1px solid #333}
 .stat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -136,7 +137,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 .demo b{color:#ccc}
 @media(max-width:599px){.demo{display:none}}
 </style></head><body>
-<div class="demo"><b>Мини-апп v1.11</b><br>Тыкай меню снизу, листай плашки вбок.<br>••• сверху — переключить «день созвона».<br>«Цель» → «сменить фото» и «✎ изменить цель» — своя мечта.</div>
+<div class="demo"><b>Мини-апп v1.12</b><br>Тыкай меню снизу, листай плашки вбок.<br>••• сверху — переключить «день созвона».<br>«Цель» → «сменить фото» и «✎ изменить цель» — своя мечта.</div>
 <div class="ph"><div class="bgl"></div><div class="tg"><div class="x">✕</div><div class="ttl"><i>KS</i>Komlev School</div><div class="dots" onclick="callDay()">•••</div></div><div class="scr on" id="s-home">
 <div class="top2"><div style="display:flex;gap:12px;align-items:center"><div class="me-av" id="meAv">П</div><div class="H">Привет,<br><b id="meName">продюсер</b></div></div><span class="pill cy" id="meTariff">🔥 6 дней</span></div>
 <div class="wr" id="wr">
@@ -190,10 +191,27 @@ function openL(k){const u=(CFG.links[k]||'');if(!u){toast('Ссылка «'+k+'�
 try{const W=Telegram.WebApp;if(W.initData){u.startsWith('https://t.me/')?W.openTelegramLink(u):W.openLink(u);return}}catch(e){}window.open(u,'_blank')}
 function openLesson(id){const l=CFG.lessons.find(x=>x.id==id);if(l&&l.video)openL2(l.video);else toast('▶ Урок '+id+' — видео ещё не загружено')}
 function openL2(u){try{Telegram.WebApp.openLink(u)}catch(e){window.open(u,'_blank')}}
-async function sendHW(){const t=(document.getElementById('hwT')||{}).value||'';if(!t.trim()){toast('Вставь ссылку или текст');return}
-if(!CFG.api){close_();toast('✓ Демо: ДЗ ушло бы куратору');return}
-try{const r=await fetch(CFG.api+'/hw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:Telegram.WebApp.initData,lesson:CUR,text:t})});
-close_();toast(r.ok?'✓ ДЗ отправлено куратору':'Ошибка, попробуй ещё раз')}catch(e){toast('Нет связи')}}
+let HWF=[];
+function hwPick(inp){const fs=[...inp.files];inp.value='';
+for(const f of fs){if(HWF.length>=5){toast('Максимум 5 файлов');break}
+ if(f.size>20e6){toast('«'+f.name+'» больше 20 МБ');continue}HWF.push(f)}hwList()}
+function hwDel(i){HWF.splice(i,1);hwList()}
+function hwList(){const b=document.getElementById('hwL');if(!b)return;
+b.innerHTML=HWF.map((f,i)=>'<span class="hwc">'+(f.type.startsWith('image/')?'🖼 ':'📄 ')+f.name.replace(/</g,'')+'<i onclick="hwDel('+i+')">×</i></span>').join('')}
+function b64(blob){return new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)})}
+async function shrink(f){/* фото ужимаем до 1600px, чтобы летело быстро */
+ if(!/^image\/(jpeg|png|webp|heic|heif)/.test(f.type))return f;
+ try{const im=await createImageBitmap(f);const k=Math.min(1,1600/Math.max(im.width,im.height));
+  const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));return b?new File([b],f.name.replace(/\.\w+$/,'')+'.jpg',{type:'image/jpeg'}):f}catch(e){return f}}
+async function sendHW(){const t=(document.getElementById('hwT')||{}).value||'';
+if(!t.trim()&&!HWF.length){toast('Вставь текст или прикрепи файл');return}
+if(!CFG.api){close_();HWF=[];toast('✓ Демо: ДЗ ушло бы куратору');return}
+const btn=document.getElementById('hwB');if(btn){btn.disabled=true;btn.textContent=HWF.length?'Загружаю файлы…':'Отправляю…'}
+try{const files=[];for(const f0 of HWF){const f=await shrink(f0);files.push({name:f.name,type:f.type||'application/octet-stream',data:await b64(f)})}
+const r=await fetch(CFG.api+'/hw',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:Telegram.WebApp.initData,lesson:CUR,text:t,files})});
+if(r.ok){HWF=[];close_();toast('✓ ДЗ отправлено куратору')}else toast('Ошибка, попробуй ещё раз')}catch(e){toast('Нет связи')}
+if(btn){btn.disabled=false;btn.textContent='Отправить куратору'}}
 async function boot(){let u=null;try{u=Telegram.WebApp.initDataUnsafe.user}catch(e){}
 if(u){document.getElementById('meName').textContent=u.first_name||'продюсер';
  if(u.photo_url){const a=document.getElementById('meAv');a.style.backgroundImage='url('+u.photo_url+')';a.textContent=''}else document.getElementById('meAv').textContent=(u.first_name||'П')[0]}
@@ -235,7 +253,7 @@ if(k=='add'){c.innerHTML='<h3>Пополнить копилку</h3><p>Скол�
 if(k=='goal')c.innerHTML='<h3>Моя цель</h3><p>Назови мечту и сколько она стоит — копилка и этапы пересчитаются.</p><span class="fl">Название</span><input class="fi" id="gN" maxlength="40" placeholder="Например: Квартира в Москве"><span class="fl">Сколько стоит, ₽</span><input class="fi" id="gS" inputmode="numeric" placeholder="10 000 000"><button class="btn gh" style="width:100%;margin-bottom:8px" onclick="close_();document.getElementById(\'gFile\').click()">📷 Сменить фото</button><button class="btn" style="width:100%;height:50px" onclick="saveGoal()">Сохранить</button>';
 if(k=='goal'){document.getElementById('gN').value=GN;document.getElementById('gS').value=fmt(GT)}
 if(k=='path')c.innerHTML='<h3>Весь путь</h3><p>Модуль 1 ✓ · Модуль 2 — сейчас · Модуль 3 через 3 дня · Модуль 4 после модуля 3.<br>Пройдено 4 из 24 уроков — 18%.</p><button class="btn gh" style="width:100%" onclick="close_()">Понятно</button>';
-if(k=='hw')c.innerHTML='<h3>Сдать ДЗ</h3><p>Урок 5 «Где искать эксперта»: найди 10 экспертов и напиши троим. Вставь ссылку или текст — куратор проверит за 24 часа, ответ придёт в бот.</p><textarea id="hwT" style="width:100%;height:90px;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:14px;color:#fff;padding:12px;font:14px var(--b);margin-bottom:12px" placeholder="Ссылка на док / текст ответа"></textarea><button class="btn" style="width:100%" onclick="sendHW()">Прикрепить и отправить</button>';
+if(k=='hw')c.innerHTML='<h3>Сдать ДЗ</h3><p>Урок 5 «Где искать эксперта»: найди 10 экспертов и напиши троим. Вставь ссылку или текст — куратор проверит за 24 часа, ответ придёт в бот.</p><textarea id="hwT" style="width:100%;height:90px;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:14px;color:#fff;padding:12px;font:14px var(--b);margin-bottom:12px" placeholder="Ссылка на док / текст ответа"></textarea><label class="hwa"><input type="file" multiple accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip" onchange="hwPick(this)" hidden>📎 Прикрепить фото / файл</label><div id="hwL"></div><button id="hwB" class="btn" style="width:100%" onclick="sendHW()">Отправить куратору</button>';hwList();
 if(k=='ai')c.innerHTML='<h3>Спросить ИИ</h3><p>«Напиши первое сообщение эксперту-нутрициологу»<br>«Разбери мой оффер»<br>«Посчитай мой запуск»</p><button class="btn" style="width:100%" onclick="close_();toast(\'ИИ-продюсер думает…\')">Задать вопрос</button>';
 document.getElementById('sh').classList.add('on')}
 document.querySelector('.fab').onclick=()=>sheet('ai');
