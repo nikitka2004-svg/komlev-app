@@ -126,6 +126,12 @@ svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stro
 .fi{width:100%;height:48px;background:#1f1f1f;border:1px solid #2c2c2c;border-radius:14px;color:#fff;padding:0 14px;font:15px var(--b);margin-bottom:10px;outline:none}.fi:focus{border-color:var(--cy)}
 .cr{background:linear-gradient(135deg,rgba(0,229,255,.12),rgba(0,229,255,.03));border:1px solid rgba(0,229,255,.35);border-radius:18px;padding:14px 16px;margin:4px 0 12px}.cr .big{font:800 34px var(--num);color:var(--cy);margin:2px 0 10px;letter-spacing:-.5px}.crr{display:grid;grid-template-columns:1fr 1fr;gap:8px}.crr i{display:block;font-style:normal;font-size:11px;color:var(--mu)}.crr b{font-size:15px}.crg{font-size:13px;margin:10px 0 0;color:var(--t2)}.cx summary{font-size:13px;color:var(--t2);cursor:pointer;margin-bottom:10px}#cPo{color:var(--mu)}#cP span.on{color:var(--cy)}
 .fl{font-size:11px;color:var(--mu);margin:0 0 6px 2px;display:block}
+.cvh{font-size:12px;color:var(--mu);margin:-6px 2px 12px}.cvh b{color:var(--t2)}
+.crn{display:flex;align-items:flex-end;justify-content:space-between;border-bottom:1px solid rgba(0,229,255,.2);padding-bottom:10px;margin-bottom:10px}.crn i{display:block;font-style:normal;font-size:11px;color:var(--mu)}.crn b{font:800 30px var(--num);color:#fff}.crn span{font-size:12px;color:var(--t2)}
+.xc{background:#151515;border:1px solid #242424;border-radius:18px;padding:14px;margin-bottom:10px}.xc.add{display:flex;gap:12px;align-items:center;cursor:pointer;border-style:dashed}.xc.add p,.xt p{font-size:12px;color:var(--mu);margin:2px 0 0}
+.xt{display:flex;gap:10px;align-items:center}.xi{width:38px;height:38px;border-radius:12px;background:#1f1f1f;display:grid;place-items:center;font-size:18px;flex:none}.xh{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.xt .st{margin-left:auto;flex:none;font-style:normal;font-size:10px;padding:4px 8px;border-radius:99px;background:#232323;color:var(--t2)}.xt .st.p{background:rgba(255,200,0,.12);color:#ffcf4a}.xt .st.ok{background:rgba(0,229,255,.12);color:var(--cy)}
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.xp i{display:block;font-style:normal;font-size:11px;color:var(--mu)}.xp b{font-size:14px;display:block}.xp span{font-size:11px;color:var(--mu)}.cyt{color:var(--cy)}
+.xa{display:flex;align-items:center;gap:14px;margin-top:12px}.xa .btn{flex:1;height:44px;font-size:14px}.xa span{font-size:12px;color:var(--mu);cursor:pointer}.xr{font-size:12px;color:#ff8a8a;margin:10px 0 0}
 .stg{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid #1c1c1c}
 .stg .dt{width:26px;height:26px;border-radius:50%;border:2px solid #333;display:grid;place-items:center;font-size:12px;color:#001418;flex:none}
 .stg.ok .dt{background:var(--cy);border-color:var(--cy)}.stg.cur .dt{border-color:var(--cy);box-shadow:0 0 12px rgba(0,224,255,.6)}
@@ -173,7 +179,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 .demo b{color:#ccc}
 @media(max-width:599px){.demo{display:none}}
 </style></head><body>
-<div class="demo"><b>Мини-апп v1.28</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «🏆 Мой результат» и «Мои каналы».<br>«Люди» → тап по «Кейсу недели».<br>🧮 Калькулятор запуска — 4-я кнопка на главной.</div>
+<div class="demo"><b>Мини-апп v1.29</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «🏆 Мой результат» и «Мои каналы».<br>«Люди» → тап по «Кейсу недели».<br>🧮 Калькулятор: аудитория × конверсия → продажи, «Беру эксперта в работу».<br>«Цель» → «Мои эксперты».</div>
 <div class="ph"><div class="bgl"></div><div class="tg"><div class="x">✕</div><div class="ttl"><i>KS</i>Komlev School</div><div class="dots" onclick="callDay()">•••</div></div><div class="scr on" id="s-home">
 <div class="top2"><div style="display:flex;gap:12px;align-items:center"><div class="me-av" id="meAv">П</div><div class="H">Привет,<br><b id="meName">продюсер</b></div></div><span class="pill cy" id="meTariff">🔥 6 дней</span></div>
 <div class="wr" id="wr">
@@ -213,7 +219,9 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 <button class="btn" style="width:100%;height:52px;font-size:15px;margin-bottom:6px" onclick="resSheet('client')">🏆 Мой результат · в копилку</button>
 <p style="font-size:11px;color:var(--mu);margin:0 2px 4px">Клиент, оплата, запуск или рост канала — куратор подтвердит, лучший результат станет «Кейсом недели»</p>
 <div class="stat" style="margin-top:10px"><div class="card"><small>Клиентов</small><div class="big" id="cl">1</div></div><div class="card"><small>Средний чек</small><div class="big" style="font-size:24px" id="avg">85 000</div></div></div>
-<div class="lh" style="margin-top:6px"><div class="H">Мои каналы</div><a onclick="toast('Обновляй цифры раз в неделю — бот напомнит в понедельник')">как считать?</a></div>
+<div class="lh" style="margin-top:6px"><div class="H">Мои эксперты</div><a onclick="calcSheet()">+ взять</a></div>
+<div id="xL"></div>
+<div class="lh" style="margin-top:14px"><div class="H">Мои каналы</div><a onclick="toast('Обновляй цифры раз в неделю — бот напомнит в понедельник')">как считать?</a></div>
 <div id="chL"></div><div class="sub" id="chTot" style="margin:2px 2px 18px"></div>
 <div class="lh" style="margin-top:6px"><div class="H">Этапы</div></div>
 <div id="stg"></div>
@@ -449,11 +457,11 @@ async function api(p,b){const r=await fetch(CFG.api+p,{method:'POST',headers:{'C
  const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.text||'Ошибка, попробуй ещё раз');return j}
 const live=()=>{try{return !!Telegram.WebApp.initData}catch(e){return false}};
 function applyRes(me){if(me.bank){sum=me.bank.sum||0;clients=me.bank.clients||0;render();renderHist(me.bank.hist||[])}
- if(me.ch){CH=me.ch;renderCh()}if(me.case){CASE=me.case;renderCase()}}
+ if(me.ch){CH=me.ch;renderCh()}if(me.case){CASE=me.case;renderCase()}if(me.exp){EXP=me.exp;renderExp()}}
 function renderHist(H){const el=document.getElementById('hist');if(!H.length){el.innerHTML='<p style="color:var(--mu);font-size:13px;padding:10px 2px">Пока пусто — отметь первый результат 👆</p>';return}
  el.innerHTML=H.map(x=>'<div class="hist"><div>'+E2(x.kind)+(x.s=='p'?'<i class="st">на проверке</i>':x.s=='ok'?'<i class="st ok">✓ подтверждён</i>':'')+'<span>'+E2(x.t||'')+(x.t?' · ':'')+E2(x.d)+'</span></div><b>'+(x.k=='growth'?'+'+fmt(x.a)+' подп.':'+'+fmt(x.a))+'</b></div>').join('')}
 /* 🏆 Мой результат */
-function resSheet(k){RK=k||'client';RF=null;
+function resSheet(k){RK=k||'client';RF=null;REID=null;REN=null;
  shOpen('<h3>🏆 Мой результат</h3><p>Что получил? Куратор подтвердит — результат попадёт в копилку, а лучший за неделю станет «Кейсом недели» для всего потока.</p>'
  +'<div class="chips" id="rK" style="margin:0 0 14px;padding:0;flex-wrap:wrap">'+Object.keys(KND).map(x=>'<span data-k="'+x+'" class="'+(x==RK?'on':'')+'">'+KND[x]+'</span>').join('')+'</div>'
  +'<span class="fl" id="rAL"></span><input class="fi" id="rA" inputmode="numeric"><div class="amt" id="rQ"></div>'
@@ -473,12 +481,13 @@ async function sendRes(){const a=+(document.getElementById('rA').value||'').repl
  const before=ST.filter(s=>sum>=s[0]).length,money=RK!='growth';
  const done=()=>{const H=[{k:RK,kind:KND[RK],a,t,d:'сегодня',s:'p'}];if(money){sum+=a;if(RK=='client')clients++}
   const el=document.getElementById('hist');if(el.querySelector('p'))el.innerHTML='';el.insertAdjacentHTML('afterbegin',H.map(x=>'<div class="hist"><div>'+E2(x.kind)+'<i class="st">на проверке</i><span>'+E2(x.t)+(x.t?' · ':'')+'сегодня</span></div><b>+'+fmt(a)+(money?'':' подп.')+'</b></div>').join(''));
+  if(REID){const x=EXP.find(e=>e.id==REID);if(x){x.st='p';x.rej=false;x.fact={a,t,n:REN};renderExp()}}
   close_();render();const after=ST.filter(s=>sum>=s[0]).length;
   toast(after>before?'🎉 Новый этап: '+ST[after-1][1]:'✓ Ушло куратору — подтвердит и напишет в бот');
   try{Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}};
  if(!live()){done();return}
  const b=document.getElementById('rB');b.disabled=true;b.textContent=RF?'Загружаю скрин…':'Отправляю…';
- try{let photo='';if(RF){photo=await b64(await shrink(RF))}await api('/result',{k:RK,a,t,photo});done()}
+ try{let photo='';if(RF){photo=await b64(await shrink(RF))}await api('/result',{k:RK,a,t,photo,eid:RK=='launch'?REID:null,n:REN});done()}
  catch(e){toast(e.message||'Нет связи');b.disabled=false;b.textContent='Отправить куратору'}}
 /* 📈 Мои каналы */
 function spark(p){if(!p||p.length<2)return '';const v=p.map(x=>x[1]),mn=Math.min(...v),mx=Math.max(...v),d=mx-mn||1;
@@ -544,4 +553,83 @@ function calc(){CS.chk=cNum('cC');CS.n=cNum('cN2');CS.ex=cNum('cE');CS.fx=cNum('
 function calcRes(){const me=Math.round(Math.max(0,CS.chk*CS.n-CS.ex)*CS.p/100)+CS.fx;if(!me){toast('Впиши чек и число продаж');return}
  resSheet('launch');document.getElementById('rA').value=fmt(me);document.getElementById('rT').value='Запуск: '+CS.n+' продаж × '+fmt(CS.chk)+' ₽, мои '+CS.p+'%'}
 document.querySelector('.fab').onclick=calcSheet;
+
+/* ===== v1.29 (H-169): калькулятор по аудитории и конверсии + «Беру эксперта в работу» ===== */
+let EXP=[],REID=null;
+Object.assign(CS,{aud:CS.aud||10000,cv:CS.cv||1});
+function calcSheet(){const L=(id,t,v,ph)=>'<span class="fl">'+t+'</span><input class="fi" id="'+id+'" inputmode="numeric" placeholder="'+ph+'" value="'+(v?fmt(v):'')+'">';
+ const cvs=[1,3,5],own=cvs.indexOf(CS.cv)<0;
+ shOpen('<h3>🧮 Калькулятор запуска</h3><p>Аудитория эксперта × конверсия = продажи. Считаем честно — от реальных подписчиков, а не «на глаз».</p>'
+ +L('cA','Аудитория эксперта, подписчиков',CS.aud,'10 000')+'<div class="amt" id="cAq">'+[3000,10000,30000,100000].map(v=>'<span data-v="'+v+'">'+kf(v)+'</span>').join('')+'</div>'
+ +'<span class="fl">Конверсия в покупку</span><div class="amt" id="cV">'+cvs.map(v=>'<span data-v="'+v+'" class="'+(v==CS.cv?'on':'')+'">'+v+'%</span>').join('')+'<span data-v="0" id="cVo" class="'+(own?'on':'')+'">'+(own?String(CS.cv).replace('.',',')+'%':'свой')+'</span></div>'
+ +'<p class="cvh" id="cVh"></p>'
+ +L('cC','Чек продукта эксперта, ₽',CS.chk,'30 000')+'<div class="amt" id="cCq">'+[10000,30000,50000,100000].map(v=>'<span data-v="'+v+'">'+kf(v)+'</span>').join('')+'</div>'
+ +'<span class="fl">Твой процент</span><div class="amt" id="cP">'+[30,40,50].map(v=>'<span data-v="'+v+'" class="'+(v==CS.p?'on':'')+'">'+v+'%</span>').join('')+'<span data-v="0" id="cPo" class="'+([30,40,50].indexOf(CS.p)<0?'on':'')+'">'+([30,40,50].indexOf(CS.p)<0?CS.p+'%':'свой')+'</span></div>'
+ +'<div class="cr" id="cR"></div>'
+ +'<details class="cx"><summary>Расходы и фикс — по желанию</summary>'+L('cE','Расходы запуска (трафик, монтаж), ₽',CS.ex,'0')+L('cF','Фикс от эксперта, ₽',CS.fx,'0')+'<p style="font-size:12px;color:var(--mu);margin:0">Процент считается от прибыли: выручка минус расходы. Фикс — сверху.</p></details>'
+ +'<button class="btn" style="width:100%;height:50px;margin-top:12px" onclick="expSheet()">🤝 Беру этого эксперта в работу</button>'
+ +'<p style="font-size:11px;color:var(--mu);margin:8px 2px 0;text-align:center">Кураторы увидят, с кем ты работаешь. После запуска — засчитаешь его в «Цель» → «Мои эксперты»</p>');
+ const bind=(q,id)=>document.querySelectorAll('#'+q+' span').forEach(s=>s.onclick=()=>{document.getElementById(id).value=fmt(+s.dataset.v);calc()});
+ bind('cAq','cA');bind('cCq','cC');
+ const pick=(box,key,max,ask,dec)=>document.querySelectorAll('#'+box+' span').forEach(s=>s.onclick=()=>{let v=+s.dataset.v;
+  if(!v||s.id==box+'o'){const r=prompt(ask,CS[key]);if(r==null)return;v=+String(r).replace(',','.').replace(/[^\d.]/g,'');if(!dec)v=Math.round(v);else v=Math.round(v*10)/10;if(!v||v>max)return;s.textContent=String(v).replace('.',',')+'%';s.dataset.v=v}
+  CS[key]=v;document.querySelectorAll('#'+box+' span').forEach(x=>x.classList.toggle('on',x==s));calc()});
+ pick('cV','cv',100,'Твоя конверсия, % (можно 0,5)',1);pick('cP','p',100,'Твой процент, %',0);
+ ['cA','cC','cE','cF'].forEach(id=>{const e=document.getElementById(id);e.oninput=()=>{const d=e.value.replace(/\D/g,'');e.value=d?fmt(+d):'';calc()}});
+ calc()}
+function cPlan(){const n=Math.round(CS.aud*CS.cv/100),rev=n*CS.chk,prof=Math.max(0,rev-CS.ex),pc=Math.round(prof*CS.p/100);return{n,rev,prof,pc,me:pc+CS.fx}}
+const sw=(k,a,b,c)=>k%10==1&&k%100!=11?a:k%10>=2&&k%10<=4&&(k%100<10||k%100>=20)?b:c;
+function calc(){CS.aud=cNum('cA');CS.chk=cNum('cC');CS.ex=cNum('cE');CS.fx=cNum('cF');
+ const P=cPlan(),left=Math.max(0,GT-sum),k=P.me?Math.ceil(left/P.me):0;
+ document.getElementById('cVh').innerHTML=CS.cv<=1?'<b>1%</b> — холодная аудитория, без прогрева':CS.cv<=3?'<b>3%</b> — тёплая аудитория с прогревом':CS.cv<=5?'<b>5%</b> — сильный прогрев, лояльная аудитория':'выше 5% — редкость, только очень тёплая база';
+ document.getElementById('cR').innerHTML='<div class="crn"><div><i>Продаж по конверсии</i><b>'+fmt(P.n)+'</b></div><span>'+fmt(CS.aud)+' × '+String(CS.cv).replace('.',',')+'%</span></div>'
+ +'<span class="fl" style="margin:0">Ты заработаешь</span><div class="big">'+fmt(P.me)+' ₽</div>'
+ +'<div class="crr"><div><i>Выручка запуска</i><b>'+fmt(P.rev)+' ₽</b></div><div><i>Эксперту</i><b>'+fmt(Math.max(0,P.prof-P.pc))+' ₽</b></div></div>'
+ +(!P.n&&CS.aud?'<p class="crg">При такой аудитории и конверсии продаж не будет — нужен эксперт с аудиторией побольше или сильнее прогрев</p>':'')
+ +(P.me&&left?'<p class="crg">До цели «'+E2(GN)+'» — <b>'+k+' '+sw(k,'такой запуск','таких запуска','таких запусков')+'</b></p>':'')}
+function calcRes(){launchSheet(null)}
+/* 🤝 Беру эксперта в работу */
+function expSheet(){const P=cPlan();if(!CS.aud||!CS.chk){toast('Впиши аудиторию и чек');return}if(!P.n){toast('По этим цифрам 0 продаж');return}
+ shOpen('<h3>🤝 Беру эксперта в работу</h3><p>Кураторам придёт уведомление, с кем ты работаешь. План запуска сохранится — после запуска сравнишь с фактом.</p>'
+ +'<span class="fl">Ссылка на профиль эксперта или @ник</span><input class="fi" id="xH" maxlength="120" placeholder="instagram.com/ник или @ник">'
+ +'<span class="fl">Ниша эксперта</span><input class="fi" id="xN" maxlength="60" placeholder="Например: нутрициолог">'
+ +'<div class="cr"><span class="fl" style="margin:0">План запуска</span><div class="big" style="font-size:26px">'+fmt(P.n)+' '+sw(P.n,'продажа','продажи','продаж')+'</div>'
+ +'<div class="crr"><div><i>'+fmt(CS.aud)+' × '+String(CS.cv).replace('.',',')+'% · чек '+kf(CS.chk)+'</i><b>'+fmt(P.rev)+' ₽</b></div><div><i>Тебе · '+CS.p+'%</i><b>'+fmt(P.me)+' ₽</b></div></div></div>'
+ +'<button class="btn" id="xB" style="width:100%;height:50px" onclick="expSend()">Взял в работу — отправить</button>');
+ setTimeout(()=>{const e=document.getElementById('xH');e&&e.focus()},250)}
+async function expSend(){const h=document.getElementById('xH').value.trim(),niche=document.getElementById('xN').value.trim();
+ if(h.length<3){toast('Вставь ссылку или @ник эксперта');return}
+ const b={h,niche,aud:CS.aud,conv:CS.cv,chk:CS.chk,p:CS.p,ex:CS.ex,fx:CS.fx};
+ const ok=()=>{close_();go('goal');setTimeout(()=>{const el=document.getElementById('xL');el&&el.scrollIntoView({behavior:'smooth',block:'center'})},350);
+  toast('🤝 Записал! Кураторы в курсе');try{Telegram.WebApp.HapticFeedback.notificationOccurred('success')}catch(e){}};
+ if(!live()){const P=cPlan();EXP.unshift({id:'d'+Date.now(),h,url:'',niche,aud:CS.aud,conv:CS.cv,chk:CS.chk,p:CS.p,ex:CS.ex,fx:CS.fx,plan:{n:P.n,rev:P.rev,me:P.me},d:'сегодня',st:'w'});renderExp();ok();return}
+ const B=document.getElementById('xB');B.disabled=true;B.textContent='Отправляю…';
+ try{const j=await api('/expert',b);EXP=j.exp||EXP;renderExp();ok()}catch(e){toast(e.message||'Нет связи');B.disabled=false;B.textContent='Взял в работу — отправить'}}
+function renderExp(){const el=document.getElementById('xL');if(!el)return;
+ if(!EXP.length){el.innerHTML='<div class="xc add" onclick="calcSheet()"><div class="xi">🤝</div><div><b>Пока никого в работе</b><p>Посчитай запуск в калькуляторе и нажми «Беру в работу»</p></div></div>';return}
+ const ST2={w:['в работе',''],p:['запуск на проверке','p'],ok:['✓ запуск засчитан','ok']};
+ el.innerHTML=EXP.map(x=>'<div class="xc"><div class="xt"><div class="xi">🤝</div><div style="min-width:0"><b class="xh" '+(x.url?'onclick="openUrl(\''+E2(x.url)+'\')"':'')+'>'+E2(x.h)+'</b><p>'+(x.niche?E2(x.niche)+' · ':'')+'с '+E2(x.d)+'</p></div><i class="st '+ST2[x.st][1]+'">'+ST2[x.st][0]+'</i></div>'
+  +'<div class="xp"><div><i>План</i><b>'+fmt(x.plan.n)+' прод. · '+kf(x.plan.me)+' ₽</b><span>'+kf(x.aud)+' × '+String(x.conv).replace('.',',')+'% · чек '+kf(x.chk)+' · '+x.p+'%</span></div>'
+  +(x.fact?'<div><i>Факт</i><b class="cyt">+'+fmt(x.fact.a)+' ₽</b><span>'+(x.fact.n?x.fact.n+' прод. · ':'')+(x.plan.me?Math.round(x.fact.a*100/x.plan.me)+'% плана':'')+'</span></div>':'')+'</div>'
+  +(x.st=='w'?(x.rej?'<p class="xr">Куратор не подтвердил запуск — пришли скрины и засчитай снова</p>':'')+'<div class="xa"><button class="btn" onclick="launchSheet(\''+x.id+'\')">🏆 Засчитать запуск</button><span onclick="expOff(\''+x.id+'\')">убрать</span></div>':'')+'</div>').join('')}
+function openUrl(u){try{Telegram.WebApp.openLink(u)}catch(e){window.open(u,'_blank')}}
+async function expOff(id){if(!confirm('Убрать эксперта из «В работе»?'))return;
+ if(!live()||String(id)[0]=='d'){EXP=EXP.filter(x=>x.id!=id);renderExp();return}
+ try{const j=await api('/expert/off',{id});EXP=j.exp||[];renderExp();toast('Убрал')}catch(e){toast(e.message||'Нет связи')}}
+/* 🏆 Засчитать запуск: факт продаж → сумма → «Мой результат» (куратор подтверждает) */
+function launchSheet(id){const x=id?EXP.find(e=>e.id==id):null;const P=x?x.plan:cPlan(),chk=x?x.chk:CS.chk,p=x?x.p:CS.p,ex=x?x.ex:CS.ex,fx=x?x.fx:CS.fx;
+ shOpen('<h3>🏆 Засчитать запуск</h3><p>'+(x?'Эксперт <b>'+E2(x.h)+'</b>. ':'')+'Впиши, сколько реально продали — посчитаю твою часть и отправлю куратору на подтверждение.</p>'
+ +'<span class="fl">Сколько продаж по факту</span><input class="fi" id="lN" inputmode="numeric" value="'+(P.n||'')+'">'
+ +'<span class="fl">Средний чек, ₽</span><input class="fi" id="lC" inputmode="numeric" value="'+(chk?fmt(chk):'')+'">'
+ +'<div class="cr" id="lR"></div>'
+ +'<button class="btn" style="width:100%;height:50px" id="lB">Дальше — приложить скрин</button>');
+ const f=()=>{const n=cNum('lN'),c=cNum('lC'),me=Math.round(Math.max(0,n*c-ex)*p/100)+fx;
+  document.getElementById('lR').innerHTML='<span class="fl" style="margin:0">Твоя часть · '+p+'%'+(fx?' + фикс':'')+'</span><div class="big">'+fmt(me)+' ₽</div><p class="crg">План был: '+fmt(P.n)+' прод. → '+fmt(P.me)+' ₽'+(P.me?' · сейчас <b>'+Math.round(me*100/P.me)+'% плана</b>':'')+'</p>';return{n,c,me}};
+ ['lN','lC'].forEach(i=>{const e=document.getElementById(i);e.oninput=()=>{const d=e.value.replace(/\D/g,'');e.value=d?(i=='lC'?fmt(+d):d):'';f()}});f();
+ document.getElementById('lB').onclick=()=>{const r=f();if(!r.me){toast('Впиши продажи и чек');return}
+  resSheet('launch');REID=x?x.id:null;REN=r.n;document.getElementById('rA').value=fmt(r.me);
+  document.getElementById('rT').value=(x?'Запуск '+x.h+': ':'Запуск: ')+r.n+' прод. × '+fmt(r.c)+' ₽, мои '+p+'%'+(x?' (план '+x.plan.n+')':'')}}
+let REN=null;
+if(!live())EXP=[{id:'d1',h:'@anna.nutri',url:'',niche:'нутрициолог',aud:8000,conv:1,chk:30000,p:30,ex:0,fx:0,plan:{n:80,rev:2400000,me:720000},d:'01.12',st:'w'},{id:'d2',h:'@coach.max',url:'',niche:'коуч',aud:5000,conv:1,chk:50000,p:40,ex:0,fx:0,plan:{n:50,rev:2500000,me:1000000},d:'20.11',st:'ok',fact:{a:880000,n:44}}];
+renderExp();
 </script></body></html>
