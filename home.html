@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Komlev School</title>
+<meta name="apple-mobile-web-app-title" content="Komlev School">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<script>
+/* Запуск с иконки на экране «Домой» → сразу кабинет в Telegram */
+(function(){
+  var standalone = window.navigator.standalone === true ||
+    (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  if (standalone) {
+    document.documentElement.className = 'go';
+    location.replace('tg://resolve?domain=komlev_school_bot&startapp');
+    setTimeout(function(){ location.replace('https://t.me/komlev_school_bot?startapp'); }, 1500);
+  }
+})();
+</script>
+<style>
+:root{--cy:#00E0FF;--bg:#0b0b0c;--card:#161618;--mut:#9a9aa0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif;
+ min-height:100vh;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 120px)}
+.go .wrap{display:none}.go .opening{display:flex}
+.opening{display:none;min-height:80vh;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--mut)}
+.ico{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 18px;box-shadow:0 0 0 1px rgba(0,224,255,.35),0 10px 40px rgba(0,224,255,.18)}
+h1{font-size:26px;line-height:1.15;text-align:center;font-weight:800;letter-spacing:-.3px}
+h1 b{color:var(--cy)}
+.sub{color:var(--mut);text-align:center;margin:10px 0 24px;font-size:15px}
+.warn{display:none;background:rgba(0,224,255,.08);border:1px solid rgba(0,224,255,.35);border-radius:16px;padding:14px 16px;margin-bottom:18px;font-size:15px}
+.warn a{display:block;margin-top:10px;text-align:center;background:var(--cy);color:#001418;font-weight:800;border-radius:12px;padding:12px;text-decoration:none}
+ol{list-style:none;counter-reset:a;background:var(--card);border-radius:18px;padding:4px 16px}
+li{counter-increment:a;display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:16px}
+li:last-child{border:0}
+li:before{content:counter(a);width:30px;height:30px;border-radius:50%;background:var(--cy);color:#001418;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+li.f{color:var(--cy);font-weight:700}li.f:before{background:#fff}
+.k{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:28px;padding:0 9px;border-radius:14px;background:rgba(255,255,255,.14);font-weight:800;letter-spacing:1px;margin:0 3px;vertical-align:middle}
+.k svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.note{color:var(--mut);font-size:13px;text-align:center;margin-top:16px}
+.hint{position:fixed;right:18px;bottom:calc(env(safe-area-inset-bottom) + 70px);background:var(--cy);color:#001418;font-weight:800;
+ border-radius:22px;padding:10px 16px;font-size:15px;animation:b 1.2s ease-in-out infinite}
+.hint:after{content:"";position:absolute;right:22px;bottom:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--cy)}
+@keyframes b{50%{transform:translateY(6px)}}
+.spin{width:34px;height:34px;border:3px solid rgba(255,255,255,.15);border-top-color:var(--cy);border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+</style></head>
+<body>
+<div class="opening"><img class="ico" src="icon.png" alt="KS"><div class="spin"></div>Открываю кабинет…</div>
+<div class="wrap">
+  <img class="ico" src="icon.png" alt="KS">
+  <h1>Komlev School<br><b>на экран «Домой»</b></h1>
+  <p class="sub">Иконка кабинета как у приложения — 4 тапа</p>
+
+  <div class="warn" id="warn">Сейчас страница открыта внутри Telegram. Сначала открой её в Safari:
+    <a id="saf" href="#">Открыть в Safari</a>
+  </div>
+
+  <ol>
+    <li><span>Нажми <span class="k">•••</span> внизу справа</span></li>
+    <li><span>Выбери <span class="k"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></span> «Поделиться»</span></li>
+    <li><span>Нажми <span class="k"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span> «На экран „Домой“»</span></li>
+    <li class="f"><span>«Добавить» — готово, кабинет в 1 тап</span></li>
+  </ol>
+  <p class="note">Не видно «На экран „Домой“»? Пролистай список вниз или нажми «Ещё».</p>
+</div>
+<div class="hint" id="hint">Нажми •••</div>
+<script>
+(function(){
+  if (document.documentElement.className === 'go') { document.getElementById('hint').style.display='none'; return; }
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
+  // встроенный браузер Telegram / любой WebView без «Safari» в UA — сначала увести в Safari
+  if (ios && !/Safari\//.test(ua)) {
+    document.getElementById('warn').style.display = 'block';
+    document.getElementById('hint').style.display = 'none';
+    document.getElementById('saf').href = 'x-safari-' + location.href;
+  }
+})();
+</script>
+</body></html>

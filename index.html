@@ -186,7 +186,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 .demo b{color:#ccc}
 @media(max-width:599px){.demo{display:none}}
 </style></head><body>
-<div class="demo"><b>Мини-апп v1.32</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «🏆 Мой результат» и «Мои каналы».<br>«Люди» → тап по «Кейсу недели».<br>🧮 Калькулятор: аудитория × конверсия → продажи, «Беру эксперта в работу».<br>«Цель» → «Мои эксперты».<br>📲 Под воркшопом — «На экран телефона».</div>
+<div class="demo"><b>Мини-апп v1.33</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «🏆 Мой результат» и «Мои каналы».<br>«Люди» → тап по «Кейсу недели».<br>🧮 Калькулятор: аудитория × конверсия → продажи, «Беру эксперта в работу».<br>«Цель» → «Мои эксперты».<br>📲 Под воркшопом — «На экран телефона».</div>
 <div class="ph"><div class="bgl"></div><div class="tg"><div class="x">✕</div><div class="ttl"><i>KS</i>Komlev School</div><div class="dots" onclick="callDay()">•••</div></div><div class="scr on" id="s-home">
 <div class="top2"><div style="display:flex;gap:12px;align-items:center"><div class="me-av" id="meAv">П</div><div class="H">Привет,<br><b id="meName">продюсер</b></div></div><span class="pill cy" id="meTariff">🔥 6 дней</span></div>
 <div class="wr" id="wr">
@@ -649,10 +649,8 @@ renderExp();
  try{W.checkHomeScreenStatus(s=>{if(s=='added'||s=='unsupported')hide();else c.style.display='flex'})}catch(e){c.style.display='flex'}
  try{W.onEvent('homeScreenAdded',()=>{hide();toast('✓ Komlev School теперь на экране');try{W.HapticFeedback.notificationOccurred('success')}catch(e){}})}catch(e){}})();
 function addHome(){let W=null;try{W=Telegram.WebApp}catch(e){}
- const go=()=>{if(W&&W.initData&&W.addToHomeScreen){try{W.addToHomeScreen();return}catch(e){}}toast('Демо: откроется страница «На экран Домой»')};
- if(W&&W.initData&&W.platform&&W.platform!='ios'){go();return}
- shOpen('<h3>📲 Komlev School на экран</h3><p>Сейчас откроется страница с иконкой. Дальше 4 тапа:</p>'
- +'<ol class="a2s"><li><span>Нажми <span class="k">•••</span> внизу справа</span></li><li><span>Выбери «Поделиться»</span></li><li><span>Нажми «На экран „Домой“»</span></li><li class="f"><span>«Добавить» — готово, кабинет в 1 тап</span></li></ol>'
- +'<button class="btn" style="width:100%;height:50px" id="a2go">Понятно, открыть</button>');
- document.getElementById('a2go').onclick=go}
+ const URL_HOME='https://nikitka2004-svg.github.io/komlev-app/home.html';
+ if(W&&W.initData&&W.platform&&W.platform!='ios'&&W.addToHomeScreen){try{W.addToHomeScreen();return}catch(e){}}
+ if(W&&W.initData&&W.openLink){try{W.openLink(URL_HOME,{try_instant_view:false});return}catch(e){}}
+ window.open(URL_HOME,'_blank')}
 </script></body></html>
