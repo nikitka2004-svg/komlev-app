@@ -22,7 +22,13 @@
 .wsc .wt{display:flex;align-items:center;gap:8px}.wsc .wt b{font-family:var(--h);font-weight:400;font-size:26px;line-height:1;text-transform:uppercase;letter-spacing:.3px}
 .pill.bn{border-color:#4D8BFF;color:#4D8BFF;padding:3px 7px;font-size:7.5px;gap:4px;background:rgba(77,139,255,.1)}.wsc:after{background:linear-gradient(180deg,rgba(77,139,255,.7),rgba(77,139,255,.08) 60%,transparent)!important}
 .wsc .gi{width:52px;height:52px;border-radius:16px;background:rgba(77,139,255,.12);display:grid;place-items:center;color:#4D8BFF;flex:none}.wsc .gi svg{width:26px;height:26px}
-.wsg{display:flex;align-items:center;gap:12px;padding:18px;margin:18px 0 4px;border-radius:24px;background:linear-gradient(135deg,#6A9DFF,#4D8BFF 45%,#2C5FD0)!important;border:1.5px solid #9DBDFF;cursor:pointer}.wsg:after,.wsg:before{display:none!important}.wsg .H{font-size:30px;color:#fff;margin-top:2px}.wsg p{font-size:12px;color:#EAF1FF;margin-top:7px}.pill.wb{border-color:#fff;color:#fff;padding:5px 9px;font-size:9px;margin-bottom:8px;background:transparent}.wsg .gb{width:70px;height:70px;color:#fff;flex:none}.wsg .gb svg{width:70px;height:70px;stroke-width:1.6}
+.wsg{display:flex;align-items:center;gap:12px;padding:18px;margin:18px 0 4px;border-radius:24px;background:linear-gradient(135deg,#6A9DFF,#4D8BFF 45%,#2C5FD0)!important;border:1.5px solid #9DBDFF;cursor:pointer}.wsg:after,.wsg:before{display:none!important}.wsg .H{font-size:30px;color:#fff;margin-top:2px}.wsg p{font-size:12px;color:#EAF1FF;margin-top:7px}.pill.wb{border-color:#fff;color:#fff;padding:5px 9px;font-size:9px;margin-bottom:8px;background:transparent}.wsg .gb{width:70px;height:70px;color:#fff;flex:none}
+.a2h{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:12px 0 4px;border:1.5px solid rgba(0,224,255,.35);cursor:pointer}
+.a2h:after,.a2h:before{display:none!important}
+.a2h .ai{width:44px;height:44px;border-radius:14px;background:var(--cy);color:#001418;display:flex;align-items:center;justify-content:center;flex:none}
+.a2h .ai svg{width:22px;height:22px}
+.a2h b{font-size:15px}.a2h p{font-size:12px;color:var(--mu);margin-top:3px}.a2h .r{margin-left:auto;color:var(--cy);font-size:18px}
+.wsg .gb svg{width:70px;height:70px;stroke-width:1.6}
 .wsc>div>b{font-size:16px;display:block}.wsc p{font-size:12px;color:var(--t2);margin-top:4px}.pill.gd{border-color:#4D8BFF;color:#4D8BFF;padding:5px 9px;font-size:9px;margin-bottom:7px}
 .wsh{padding:18px 16px;margin-bottom:8px;background:linear-gradient(135deg,#0c1a3a,#141414 72%);cursor:default}.wsh .H{font-size:38px;margin:10px 0 8px}.wsh .H b{color:#4D8BFF}
 .wsb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border-radius:20px;background:#1a1a1a;border:1px solid #333;font:600 13px var(--b);color:#fff;cursor:pointer;margin-bottom:12px}
@@ -179,7 +185,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 .demo b{color:#ccc}
 @media(max-width:599px){.demo{display:none}}
 </style></head><body>
-<div class="demo"><b>Мини-апп v1.30</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «🏆 Мой результат» и «Мои каналы».<br>«Люди» → тап по «Кейсу недели».<br>🧮 Калькулятор: аудитория × конверсия → продажи, «Беру эксперта в работу».<br>«Цель» → «Мои эксперты».</div>
+<div class="demo"><b>Мини-апп v1.31</b><br>Тыкай меню снизу, листай плашки вбок.<br>🎁 Воркшоп — карточка под «Модулями».<br>••• сверху — переключить «день созвона».<br>«Цель» → «🏆 Мой результат» и «Мои каналы».<br>«Люди» → тап по «Кейсу недели».<br>🧮 Калькулятор: аудитория × конверсия → продажи, «Беру эксперта в работу».<br>«Цель» → «Мои эксперты».<br>📲 Под воркшопом — «На экран телефона».</div>
 <div class="ph"><div class="bgl"></div><div class="tg"><div class="x">✕</div><div class="ttl"><i>KS</i>Komlev School</div><div class="dots" onclick="callDay()">•••</div></div><div class="scr on" id="s-home">
 <div class="top2"><div style="display:flex;gap:12px;align-items:center"><div class="me-av" id="meAv">П</div><div class="H">Привет,<br><b id="meName">продюсер</b></div></div><span class="pill cy" id="meTariff">🔥 6 дней</span></div>
 <div class="wr" id="wr">
@@ -198,6 +204,7 @@ body.intg .ph{width:100vw!important;height:var(--tg-viewport-stable-height,100dv
 <div class="it" onclick="toast('🔒 Откроется через 3 дня')"><div class="n">03</div><div><b>Распаковка и продукт</b><p>откроется через 3 дня</p></div><div class="r"><svg class="i" viewBox="0 0 24 24" style="width:16px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></div>
 <div class="it" onclick="toast('🔒 Откроется после модуля 3')"><div class="n">04</div><div><b>Запуск и продажи</b><p>после модуля 3</p></div><div class="r"><svg class="i" viewBox="0 0 24 24" style="width:16px"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div></div>
 <div class="card wsg" onclick="go('ws')"><div style="flex:1"><span class="pill wb">🎁 Бонус</span><div class="H">Воркшоп по<br>автопродажам</div><p id="wsSub">7 уроков · 2 ч 24 мин · всё открыто</p></div><div class="gb"><svg class="i" viewBox="0 0 24 24" style=""><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8M12 8v13M12 8S10 3 7.5 4.5 9 8 12 8zM12 8s2-5 4.5-3.5S15 8 12 8z"/></svg></div></div>
+<div class="card a2h" id="a2h" style="display:none" onclick="addHome()"><div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 8v6M9 11h6"/></svg></div><div><b>На экран телефона</b><p>иконка Komlev School — кабинет в 1 тап</p></div><div class="r">→</div></div>
 </div><div class="scr" id="s-ws">
 <div class="wsb" onclick="go('home')">← Главная</div>
 <div class="card wsh"><span class="pill gd">🎁 Бонус к обучению</span><div class="H">Воркшоп по<br><b>автопродажам</b></div><div class="sub" id="wsInfo">7 уроков · 2 ч 24 мин · все открыты сразу</div><div class="sub" style="margin-top:10px"><div class="dr"><i id="wsBar" style="width:0;background:#4D8BFF;box-shadow:0 0 8px #4D8BFF"></i></div><span id="wsCnt">0/7</span></div></div>
@@ -632,4 +639,15 @@ function launchSheet(id){const x=id?EXP.find(e=>e.id==id):null;const P=x?x.plan:
 let REN=null;
 if(!live())EXP=[{id:'d1',h:'@anna.nutri',url:'',niche:'нутрициолог',aud:8000,conv:1,chk:30000,p:30,ex:0,fx:0,plan:{n:80,rev:2400000,me:720000},d:'01.12',st:'w'},{id:'d2',h:'@coach.max',url:'',niche:'коуч',aud:5000,conv:1,chk:50000,p:40,ex:0,fx:0,plan:{n:50,rev:2500000,me:1000000},d:'20.11',st:'ok',fact:{a:880000,n:44}}];
 renderExp();
+
+/* ===== v1.31 (H-213): кнопка «На экран телефона» ===== */
+(function(){const c=document.getElementById('a2h');if(!c)return;let W=null;try{W=Telegram.WebApp}catch(e){}
+ if(!(W&&W.initData)){c.style.display='flex';return}
+ if(!(W.addToHomeScreen&&W.isVersionAtLeast&&W.isVersionAtLeast('8.0')))return;
+ const hide=()=>{c.style.display='none'};
+ try{W.checkHomeScreenStatus(s=>{if(s=='added'||s=='unsupported')hide();else c.style.display='flex'})}catch(e){c.style.display='flex'}
+ try{W.onEvent('homeScreenAdded',()=>{hide();toast('✓ Komlev School теперь на экране');try{W.HapticFeedback.notificationOccurred('success')}catch(e){}})}catch(e){}})();
+function addHome(){let W=null;try{W=Telegram.WebApp}catch(e){}
+ if(W&&W.initData&&W.addToHomeScreen){try{W.addToHomeScreen();return}catch(e){}}
+ toast('Демо: в Telegram откроется окно «На экран»')}
 </script></body></html>
