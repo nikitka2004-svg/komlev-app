@@ -323,6 +323,8 @@ function kinescopeStart(){
 (function start(){
   var sp = (inTg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || '';
   var issued = +P.get('t') || +((sp.match(/t(\d{9,11})/) || [])[1] || 0);
+  if (issued > 1e11) issued = Math.floor(issued / 1000); // пришло в миллисекундах
+  if (!(issued > 0) || issued > Date.now() / 1000 + 600) issued = 0; // мусор или время из будущего
   Promise.all([sGet(K('first')), sGet(K('w')), sGet(K('open'))]).then(function(r){
     var first = +r[0] || 0;
     if (P.has('again') && issued) first = 0; // Никита выдал урок заново вручную
