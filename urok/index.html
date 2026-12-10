@@ -147,7 +147,7 @@ body{font-family:var(--b);color:var(--t);display:flex;justify-content:center;ali
       <div class="demo" id="demo">
         <div class="im"></div>
         <div class="tx"><span class="tg">демо · видео ещё не загружено</span><div class="H">AI-продюсер:<br><b>как выйти на<br>300&nbsp;000&nbsp;₽ в&nbsp;месяц</b></div></div>
-        <div class="pr"><div class="bar"><i id="dbar"></i></div><span id="dtime">00:00 / 15:20</span></div>
+        <div class="pr"><div class="bar"><i id="dbar"></i></div><span id="dtime">00:00 / 27:54</span></div>
         <div class="go" id="dgo"><svg viewBox="0 0 24 24" id="dico"><path d="M7 4.5v15l13-7.5z"/></svg></div>
       </div>
       <div class="wm" id="wm"></div>
@@ -157,7 +157,7 @@ body{font-family:var(--b);color:var(--t);display:flex;justify-content:center;ali
       <div class="row"><span class="pl"><i></i>после урока</span><span class="st" id="cst"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>закрыто</span></div>
       <div class="H">твоя <b>карта</b><br>AI-продюсера</div>
       <p>бесплатно разберу твою ситуацию и покажу, с чего начать именно тебе</p>
-      <div class="pg"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 из 14 мин</span></div>
+      <div class="pg"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 из 27 мин</span></div>
       <button class="btn lk" id="cbtn"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>откроется в конце урока</button>
       <div class="hint" id="hint">перемотал? досмотри до конца, и кнопка откроется</div>
     </div>
@@ -178,16 +178,16 @@ body{font-family:var(--b);color:var(--t);display:flex;justify-content:center;ali
 <script>
 /* ===== НАСТРОЙКИ - поменять перед запуском ===== */
 var CONFIG = {
-  VIDEO_ID: '',          // id видео в Kinescope (из ссылки kinescope.io/XXXX). Пусто = демо-режим
+  VIDEO_ID: '9xpimabaYgZhY5zzjTqfJS', // id видео в Kinescope (из ссылки kinescope.io/XXXX). Пусто = демо-режим. Монтаж Лид-магнит v1.2
   LATE_LINK: 'https://t.me/m/ivTiI2RoMzFi', // кнопка «написать Никите», когда доступ закрылся
   CARD_LINK: 'https://t.me/m/sMLtG0VgNGNi',         // ссылка для кнопки «получить карту» (такая же t.me/m/... с текстом КАРТА)
   NIKITA: '',            // запасной вариант: ник Никиты без @
   FALLBACK_BOT: 'komlevv_bot', // если ника нет - кнопки ведут в бота
-  DURATION: 920,         // длина урока, сек (15:20)
-  FINALE: 840,           // где начинается финал с КАРТОЙ, сек (14:00) - тут открывается кнопка
+  DURATION: 1674,        // длина урока, сек (27:54)
+  FINALE: 1640,          // где начинается финал с КАРТОЙ, сек (27:20, глава «Финал и кнопка») - тут открывается кнопка
   MIN_SHARE: 0.7,        // сколько урока до финала надо реально посмотреть (70%), чтобы перемотка не прокатила
   LIFE_H: 24,            // сколько часов живёт урок
-  KEY: 'u1'              // префикс для сохранения прогресса (менять при новом уроке)
+  KEY: 'u2'              // префикс для сохранения прогресса (менять при новом уроке)
 };
 /* ================================================ */
 
